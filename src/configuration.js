@@ -1,11 +1,21 @@
 'use strict';
 
+function setIcon(enabled) {
+    chrome.action.setIcon({
+        path: {
+            '128': enabled ? 'icons/global_on_128.png' : 'icons/global_off_128.png'
+        }
+    });
+}
+
 function displayCurrentProxyConfiguration() {
     chrome.proxy.settings.get(
         { 'incognito': false },
         function (cfg) {
             const lblCurrentCfg = document.getElementById('lblCurrentConfiguration');
             lblCurrentCfg.innerText = JSON.stringify(cfg, null, 4);
+
+            setIcon(cfg.value !== null && cfg.value !== undefined && cfg.value.mode === 'fixed_servers');
         }
     )
 }
@@ -87,13 +97,7 @@ btnSet.onclick = function () {
         }
     });
 
-    chrome.browserAction.setIcon({
-        path: {
-            "128": 'icons/global_on_128.png'
-        }
-    }, function() {});
-
-    setMessage('Done".');
+    setMessage('Proxy configuration is set.');
 }
 
 const btnClear = document.getElementById('btnClear');
@@ -109,12 +113,6 @@ btnClear.onclick = function () {
         setMessage('Proxy configuration is reset to "system".');
         displayCurrentProxyConfiguration();
     });
-
-    chrome.browserAction.setIcon({
-        path: {
-            "128": 'icons/global_off_128.png'
-        }
-    }, function() {});
 }
 
 function setMessage(msg) {

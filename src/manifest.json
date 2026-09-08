@@ -1,7 +1,7 @@
 {
     "name": "Proxy Configuration",
     "version": "0.0.0.1",
-    "manifest_version": 2,
+    "manifest_version": 3,
     "description": "Switch proxy configuration",
     "permissions":[
         "proxy",
@@ -10,7 +10,10 @@
     "icons":{
         "128": "icons/global_off_128.png"
     },
-    "browser_action": {
-        "default_popup": "configuration.html"
+    "action": {
+        "default_popup": "configuration.html",
+        "default_icon": {
+            "128": "icons/global_off_128.png"
+        }
     }
 }
