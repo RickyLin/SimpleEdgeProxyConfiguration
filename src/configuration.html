@@ -4,10 +4,42 @@
     <meta charset="UTF-8" />
     <title>Proxy Configuration</title>
     <style>
+        body {
+            width: 420px;
+        }
+
+        section {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        section>label {
+            font-weight: bold;
+        }
+
         div.textbox {
             display: flex;
             flex-direction: column;
             padding: 2px;
+        }
+
+        div.row {
+            display: flex;
+            width: 100%;
+        }
+
+        div.row>div.textbox {
+            flex: 1;
+            min-width: 0;
+        }
+
+        div.row input,
+        div.row select {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
         }
 
         button {
@@ -15,35 +47,77 @@
             align-self: flex-end;
         }
 
-        button:last-child {
+        button+button {
             margin-left: 2px;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
         }
     </style>
 </head>
 
 <body>
-    <div style="display: flex; width: 450px;">
+    <!-- 1. Profile selection -->
+    <section>
         <div class="textbox">
-            <label>Server:</label>
-            <input type="text" id="tbServer">
+            <label for="selProfiles">Profile:</label>
+            <select id="selProfiles"></select>
         </div>
+    </section>
+
+    <!-- 2. Profile add/edit/delete -->
+    <section id="secProfileDetails">
+        <label>Profile Details</label>
         <div class="textbox">
-            <label>Port:</label>
-            <input type="number" id="tbPort">
+            <label for="tbProfileName">Profile Name:</label>
+            <input type="text" id="tbProfileName">
         </div>
-        <button id="btnSet">Set</button>
-        <button id="btnClear">Clear</button>
-    </div>
-    <div style="display: flex;"></div>
-    <div class="textbox">
-        <label>Bypass List:</label>
-        <textarea id="tbBypassList" rows="5"></textarea>
-    </div>
-    </div>
-    <div>
-        <label><b>Current Proxy Configuration:</b></label>
+        <div class="row">
+            <div class="textbox">
+                <label for="selScheme">Scheme:</label>
+                <select id="selScheme">
+                    <option value="http">HTTP</option>
+                    <option value="https">HTTPS</option>
+                    <option value="socks5">SOCKS5</option>
+                </select>
+            </div>
+            <div class="textbox">
+                <label for="tbServer">Server:</label>
+                <input type="text" id="tbServer">
+            </div>
+            <div class="textbox">
+                <label for="tbPort">Port:</label>
+                <input type="number" id="tbPort">
+            </div>
+        </div>
+        <div style="display: flex;">
+            <button id="btnSave">Save</button>
+            <button id="btnRename">Rename</button>
+            <button id="btnDelete">Delete</button>
+        </div>
+    </section>
+
+    <!-- 3. Bypass list -->
+    <section>
+        <div class="textbox">
+            <label for="tbBypassList">Bypass List:</label>
+            <textarea id="tbBypassList" rows="5"></textarea>
+        </div>
+    </section>
+
+    <!-- 4. Current proxy configuration -->
+    <section>
+        <label>Current Proxy Configuration:</label>
         <pre id="lblCurrentConfiguration"></pre>
-    </div>
+    </section>
+
     <div>
         <label id="lblMsg" style="color:red;"></label>
     </div>
